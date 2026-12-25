@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Layzee</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" width="0" height="0">
+    <symbol id="mascot" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="34" rx="23" ry="21" fill="#2dd4bf"/>
+      <ellipse cx="23" cy="54" rx="5" ry="4" fill="#0f766e"/>
+      <ellipse cx="41" cy="54" rx="5" ry="4" fill="#0f766e"/>
+      <path d="M18 30 Q23 25 28 30" fill="none" stroke="#042f2e" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M36 30 Q41 25 46 30" fill="none" stroke="#042f2e" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M28 39 Q32 43 36 39" fill="none" stroke="#042f2e" stroke-width="2.6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="icon-media" viewBox="0 0 48 48">
+      <path d="M20 34V14l16-4v20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="15" cy="34" r="4.5" fill="currentColor"/>
+      <circle cx="31" cy="30" r="4.5" fill="currentColor"/>
+    </symbol>
+  </svg>
+
+  <div class="island" id="island">
+    <section class="pill-view" id="pillView" aria-label="Layzee ringkas">
+      <button type="button" class="pill-main" id="expandBtn" aria-expanded="false" aria-controls="expandedView" title="Buka panel Layzee">
+        <svg class="mascot mascot-sm" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#mascot"></use></svg>
+        <span class="pill-copy">
+          <span class="pill-title">Layzee</span>
+          <span class="pill-status" id="pillStatus">Siap</span>
+        </span>
+      </button>
+      <span class="pill-clock" id="pillClock">00:00</span>
+      <span class="drag-handle" data-tauri-drag-region="deep" title="Seret untuk memindahkan Layzee" aria-hidden="true">⋮⋮</span>
+    </section>
+
+    <div class="expanded-view" id="expandedView" hidden>
+      <header class="topbar">
+        <div class="brand" data-tauri-drag-region="deep" title="Seret untuk memindahkan Layzee">
+          <svg class="mascot mascot-sm" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#mascot"></use></svg>
+          <span class="brand-copy">
+            <span class="brand-name">Layzee</span>
+            <span class="brand-status" id="brandStatus">Siap</span>
+          </span>
+        </div>
+        <span class="drag-handle" data-tauri-drag-region="deep" title="Seret untuk memindahkan Layzee" aria-hidden="true">⋮⋮</span>
+        <div class="window-actions">
+          <button type="button" class="icon-text-btn" id="collapseBtn">Ringkas</button>
+          <button type="button" class="icon-text-btn danger" id="quitBtn">Keluar</button>
+        </div>
+      </header>
+
+      <nav class="tabbar" role="tablist" aria-label="Navigasi Layzee">
+        <button type="button" class="tab-btn active" id="tab-home" role="tab" aria-selected="true" aria-controls="panel-home" data-tab="home" tabindex="0">Beranda</button>
+        <button type="button" class="tab-btn" id="tab-media" role="tab" aria-selected="false" aria-controls="panel-media" data-tab="media" tabindex="-1">Media</button>
+        <button type="button" class="tab-btn" id="tab-noise" role="tab" aria-selected="false" aria-controls="panel-noise" data-tab="noise" tabindex="-1">Suara</button>
+        <button type="button" class="tab-btn" id="tab-focus" role="tab" aria-selected="false" aria-controls="panel-focus" data-tab="focus" tabindex="-1">Fokus</button>
+        <button type="button" class="tab-btn" id="tab-tasks" role="tab" aria-selected="false" aria-controls="panel-tasks" data-tab="tasks" tabindex="-1">Tugas</button>
+        <button type="button" class="tab-btn" id="tab-shelf" role="tab" aria-selected="false" aria-controls="panel-shelf" data-tab="shelf" tabindex="-1">Klip</button>
+        <button type="button" class="tab-btn" id="tab-screen" role="tab" aria-selected="false" aria-controls="panel-screen" data-tab="screen" tabindex="-1">Layar</button>
+        <button type="button" class="tab-btn" id="tab-settings" role="tab" aria-selected="false" aria-controls="panel-settings" data-tab="settings" tabindex="-1">Pengaturan</button>
+      </nav>
+
+      <main class="panels">
+        <section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home" data-panel="home">
+          <div class="home-grid">
+            <div class="home-hero">
+              <svg class="mascot mascot-lg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#mascot"></use></svg>
+              <div class="home-copy">
+                <p class="greeting" id="homeGreet">Selamat datang</p>
+                <p class="home-clock" id="homeClock">00:00</p>
+                <p class="home-date" id="homeDate">Memuat tanggal…</p>
+              </div>
+            </div>
+            <div class="home-actions">
+              <button type="button" class="home-card" id="cardFocus">
+                <span class="home-card-kicker">Fokus</span>
+                <span class="home-card-title" id="homeFocusTitle">Mulai sesi fokus</span>
+                <span class="home-card-sub" id="homeFocusSub">25 menit</span>
+              </button>
+              <button type="button" class="home-card" id="cardTasks">
+                <span class="home-card-kicker">Tugas</span>
+                <span class="home-card-title" id="homeTaskTitle">Belum ada tugas</span>
+                <span class="home-card-sub" id="homeTaskSub">Tidak ada yang terbuka</span>
+              </button>
+              <button type="button" class="home-card" id="cardScreen">
+                <span class="home-card-kicker">Layar hari ini</span>
+                <span class="home-card-title" id="homeScreenTitle">—</span>
+                <span class="home-card-sub" id="homeScreenSub">Belum ada data</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media" data-panel="media" hidden>
+          <div class="stack">
+            <section class="card" aria-labelledby="mediaHeading">
+              <div class="section-head">
+                <h2 id="mediaHeading">Media MPRIS</h2>
+                <span class="status-pill" id="mediaStatus">Memuat…</span>
+              </div>
+              <div class="media-body">
+                <div class="album-art" aria-hidden="true">
+                  <svg class="media-icon" viewBox="0 0 48 48" focusable="false"><use href="#icon-media"></use></svg>
+                </div>
+                <div class="media-info">
+                  <p class="track-title" id="mediaTitle">Memuat pemutar…</p>
+                  <p class="track-artist" id="mediaArtist">playerctl</p>
+                  <div class="media-controls" role="group" aria-label="Kontrol pemutar media">
+                    <button type="button" class="btn" id="mediaPrev" disabled>Sebelumnya</button>
+                    <button type="button" class="btn primary" id="mediaPlay" disabled>Putar</button>
+                    <button type="button" class="btn" id="mediaNext" disabled>Berikutnya</button>
+                  </div>
+                </div>
+              </div>
+              <p class="hint media-hint" id="mediaHint">Kontrol pemutar melalui playerctl (MPRIS).</p>
+            </section>
+
+            <section class="card" aria-labelledby="volumeHeading">
+              <div class="section-head">
+                <h2 id="volumeHeading">Volume keluaran</h2>
+                <span class="status-pill" id="volumeValue">—</span>
+              </div>
+              <div class="volume-row">
+                <button type="button" class="btn" id="muteBtn" aria-pressed="false" disabled>Bisukan</button>
+                <label class="sr-only" for="volumeSlider">Volume keluaran</label>
+                <input type="range" id="volumeSlider" min="0" max="100" step="1" value="50" disabled>
+              </div>
+              <p class="error-text" id="volumeError" role="alert" hidden></p>
+              <p class="hint">Menggunakan sink default PulseAudio atau PipeWire melalui pactl.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-noise" role="tabpanel" aria-labelledby="tab-noise" data-panel="noise" hidden>
+          <div class="stack">
+            <div class="section-head">
+              <p class="hint">Derau prosedural dibuat di perangkat ini, bukan rekaman alam.</p>
+              <span class="status-pill" id="noiseStatus">Tidak ada aktif</span>
+            </div>
+            <div class="noise-grid" id="noiseGrid" role="group" aria-label="Pilihan warna derau">
+              <button type="button" class="noise-card" data-noise="white" aria-pressed="false">
+                <span class="noise-name">Putih</span>
+                <span class="noise-desc">Spektrum rata</span>
+              </button>
+              <button type="button" class="noise-card" data-noise="pink" aria-pressed="false">
+                <span class="noise-name">Merah muda</span>
+                <span class="noise-desc">Lebih lembut</span>
+              </button>
+              <button type="button" class="noise-card" data-noise="brown" aria-pressed="false">
+                <span class="noise-name">Cokelat</span>
+                <span class="noise-desc">Nada rendah</span>
+              </button>
+              <button type="button" class="noise-card" data-noise="blue" aria-pressed="false">
+                <span class="noise-name">Biru</span>
+                <span class="noise-desc">Nada tinggi</span>
+              </button>
+            </div>
+            <div class="noise-controls">
+              <label for="noiseVolume">Volume derau</label>
+              <input type="range" id="noiseVolume" min="0" max="100" step="1" value="30">
+              <span class="range-value" id="noiseVolumeValue">30%</span>
+              <button type="button" class="btn" id="noiseStopAll" disabled>Hentikan semua</button>
+            </div>
+            <p class="error-text" id="noiseError" role="alert" hidden></p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-focus" role="tabpanel" aria-labelledby="tab-focus" data-panel="focus" hidden>
+          <div class="focus-grid">
+            <div class="focus-ring" id="focusRing">
+              <span class="focus-time" id="focusTime">25:00</span>
+              <span class="focus-mode" id="focusModeLabel">Fokus</span>
+            </div>
+            <div class="focus-controls">
+              <div class="segmented" role="group" aria-label="Mode timer">
+                <button type="button" class="segment active" id="focusModeFocus" aria-pressed="true">Fokus</button>
+                <button type="button" class="segment" id="focusModeBreak" aria-pressed="false">Istirahat</button>
+              </div>
+              <div class="duration-row">
+                <button type="button" class="btn" id="focusMinus" aria-label="Kurangi durasi satu menit">−1 mnt</button>
+                <span class="duration-value" id="focusDuration">25 menit</span>
+                <button type="button" class="btn" id="focusPlus" aria-label="Tambah durasi satu menit">+1 mnt</button>
+              </div>
+              <div class="focus-actions">
+                <button type="button" class="btn primary" id="focusStart">Mulai</button>
+                <button type="button" class="btn" id="focusReset">Atur ulang</button>
+              </div>
+              <p class="session-count" id="focusCount">Fokus 0 · Istirahat 0</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-tasks" role="tabpanel" aria-labelledby="tab-tasks" data-panel="tasks" hidden>
+          <div class="stack">
+            <form class="task-form" id="taskForm">
+              <div class="field">
+                <label for="taskText">Tugas baru</label>
+                <input type="text" id="taskText" maxlength="500" placeholder="Apa yang perlu dikerjakan?" autocomplete="off" required>
+              </div>
+              <div class="field field-time">
+                <label for="taskTime">Waktu (opsional)</label>
+                <input type="time" id="taskTime">
+              </div>
+              <button type="submit" class="btn primary" id="taskSubmit">Tambah</button>
+            </form>
+            <p class="error-text" id="taskError" role="alert" hidden></p>
+            <div class="task-meta">
+              <span id="taskSummary" aria-live="polite">Memuat tugas…</span>
+              <button type="button" class="link-btn" id="clearDoneBtn" disabled>Hapus yang selesai</button>
+            </div>
+            <ul class="task-list" id="taskList"></ul>
+            <p class="empty-state" id="taskEmpty" hidden>Belum ada tugas. Tambahkan tugas pertama di atas.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-shelf" role="tabpanel" aria-labelledby="tab-shelf" data-panel="shelf" hidden>
+          <div class="stack">
+            <div class="shelf-head">
+              <p class="hint">Teks disimpan lokal di perangkat ini.</p>
+              <div class="shelf-head-actions">
+                <button type="button" class="btn primary" id="shelfAdd">Tambah dari papan klip</button>
+                <button type="button" class="btn danger" id="shelfClear" disabled>Hapus semua</button>
+              </div>
+            </div>
+            <p class="error-text" id="shelfError" role="alert" hidden></p>
+            <ul class="shelf-grid" id="shelfGrid"></ul>
+            <p class="empty-state" id="shelfEmpty" hidden>Belum ada klip. Salin teks lalu tekan “Tambah dari papan klip”.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-screen" role="tabpanel" aria-labelledby="tab-screen" data-panel="screen" hidden>
+          <div class="stack">
+            <div class="screen-head">
+              <label class="switch-label" for="screenTracking">
+                <input type="checkbox" id="screenTracking" role="switch" checked>
+                <span>Catat screen time</span>
+              </label>
+              <button type="button" class="btn danger" id="screenClear">Hapus data</button>
+            </div>
+            <p class="error-text" id="screenError" role="alert" hidden></p>
+            <div class="stat-grid">
+              <div class="stat-card">
+                <span class="stat-label">Hari ini</span>
+                <strong class="stat-value" id="screenToday">—</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Paling sering</span>
+                <strong class="stat-value" id="screenMost">—</strong>
+                <span class="stat-sub" id="screenMostSub">—</span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Rata-rata 7 hari</span>
+                <strong class="stat-value" id="screenAvg">—</strong>
+              </div>
+              <div class="stat-card">
+                <span class="stat-label">Jam tersibuk</span>
+                <strong class="stat-value" id="screenPeak">—</strong>
+              </div>
+            </div>
+            <p class="hint">Hanya berfungsi di X11. Waktu idle 60 detik atau lebih dan jendela Layzee tidak dihitung. Data disimpan lokal.</p>
+          </div>
+        </section>
+
+        <section class="panel" id="panel-settings" role="tabpanel" aria-labelledby="tab-settings" data-panel="settings" hidden>
+          <div class="stack">
+            <div class="settings-grid">
+              <section class="card" aria-labelledby="depsHeading">
+                <div class="section-head">
+                  <h2 id="depsHeading">Dependensi sistem</h2>
+                  <button type="button" class="btn small" id="depsRefresh">Periksa ulang</button>
+                </div>
+                <ul class="dep-list" id="depList">
+                  <li class="dep-item">Memeriksa dependensi…</li>
+                </ul>
+              </section>
+              <section class="card" aria-labelledby="diagHeading">
+                <div class="section-head">
+                  <h2 id="diagHeading">Diagnostik</h2>
+                </div>
+                <div class="diag-actions">
+                  <button type="button" class="btn" id="diagEngine">Uji engine (stub)</button>
+                  <button type="button" class="btn" id="diagNotify">Uji notifikasi</button>
+                  <button type="button" class="btn" id="diagMic">Periksa mikrofon</button>
+                  <button type="button" class="btn" id="diagLazyshot">Lazyshot</button>
+                  <button type="button" class="btn" id="diagRecenter">Pusatkan di layar kursor</button>
+                </div>
+                <pre class="diag-output" id="diagOutput" tabindex="0" aria-live="polite">Pilih diagnostik di atas.</pre>
+              </section>
+            </div>
+            <div class="about-row">
+              <p class="hint">Layzee 0.1.0 · prototipe lokal Linux. Dikte Lazytype belum diimplementasikan; engine saat ini hanya stub diagnostik.</p>
+              <button type="button" class="btn danger" id="settingsQuit">Keluar dari Layzee</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+      <span class="toast-title" id="toastTitle"></span>
+      <span class="toast-detail" id="toastDetail" hidden></span>
+    </div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
